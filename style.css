@@ -217,6 +217,7 @@ textarea::placeholder {
     margin-bottom:10px;
     border-radius:10px;
     padding:20px 40px;
+    flex-wrap:wrap;
     
 }
 .task h5{
@@ -239,6 +240,27 @@ textarea::placeholder {
 .task h5 span.false{
     opacity: 0;
 }
+/* .task-content{
+    width:70%;
+} */
+
+.task-details{
+    display:none;
+    margin-top:10px;
+    font-size:18px;
+    color:#444;
+    line-height:1.5;
+    word-break:break-word;
+}
+
+.task-details.show{
+    display:block;
+}
+
+/* .task-btns{
+    display:flex;
+    gap:10px;
+} */
 .task button{
     padding: 15px 30px;
     color: var(--pri);
