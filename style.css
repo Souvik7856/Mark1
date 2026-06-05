@@ -111,10 +111,10 @@ body{
 .back:active{
     scale: 0.97;
 }
-.todo-list-fullpage{
+/* .todo-list-fullpage{
     
     display:block;
-}
+} */
 .todo-list-fullpage h2{
     font-size: 65px;
 }
@@ -289,4 +289,101 @@ textarea::placeholder {
 }
 .mark-imp label{
     font-size: 20px;
+}
+#notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+
+    min-width: 280px;
+    max-width: 400px;
+
+    padding: 15px 20px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: white;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+
+    z-index: 9999;
+}
+
+/* Show notification */
+#notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Error Message */
+#notification.error {
+    background: linear-gradient(
+        135deg,
+        #dc3545,
+        #b02a37
+    );
+}
+
+/* Success Message */
+#notification.success {
+    background: linear-gradient(
+        135deg,
+        #198754,
+        #146c43
+    );
+}
+.daily-planner-fullpage{
+    display:block;
+}
+.daily-planner-fullpage h2{
+    font-size: 50px;
+
+}
+.daily-planner-fullpage .day-planner{
+    background-color: var(--tri2);
+    height:90%;
+    margin-top: 30px;
+    width:100%;   
+    border-radius: 10px;
+    padding:30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    overflow: auto;
+    justify-content: space-between;
+}
+.daily-planner-fullpage .day-planner .day-planner-time{    
+    display: flex;
+    align-items: center;
+    position: relative;
+    width:49%;
+    margin-bottom: 15px;    
+}
+
+.day-planner .day-planner-time p{
+    position:absolute;
+    top:10%;
+    left:1%;
+    font-size: 20px;
+    
+}
+.day-planner .day-planner-time input{
+    padding:20px 55px;
+    width:100%;
+    background-color: var(--second);
+    border-radius: 5px;
+    border: none;
+    font-size: 26px;
+    padding-top:32px;
+    outline:none
 }

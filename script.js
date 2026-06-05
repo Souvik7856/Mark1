@@ -5,6 +5,10 @@ function openFetures() {
     allElems.forEach(function (elem) {
         elem.addEventListener("click", function () {
             fullElemsPage[elem.id].style.display = "block";
+            localStorage.setItem(
+                "activePage",
+                elem.id
+            );
 
         })
     })
@@ -13,16 +17,43 @@ function openFetures() {
         back.addEventListener("click", function () {
             //console.log(back.id);
             fullElemsPage[index].style.display = "none";
+            localStorage.removeItem("activePage");
 
         })
     })
 }
 openFetures();
+let activePage =
+    localStorage.getItem("activePage");
+
+if(activePage !== null){
+
+    document
+        .querySelectorAll(".fullElem")
+        [activePage]
+        .style.display = "block";
+}
+function showMessage(message, type) {
+
+    const notification =
+        document.querySelector("#notification");
+
+    notification.textContent = message;
+
+    notification.className = "";
+
+    notification.classList.add(type);
+    notification.classList.add("show");
+
+    setTimeout(() => {
+        notification.classList.remove("show");
+    }, 3000);
+}
 
 function toDoList() {
     let form = document.querySelector(".addTask form");
-    let taskInput = document.querySelector(".addTask form #task-input");
-    let taskDetailsInput = document.querySelector(".addTask form textarea");
+    var taskInput = document.querySelector(".addTask form #task-input");
+    var taskDetailsInput = document.querySelector(".addTask form textarea");
     let taskCheckbox = document.querySelector(".addTask form #check");
     var currentTask = []
     if (localStorage.getItem('currentTask')) {
@@ -34,8 +65,8 @@ function toDoList() {
 
     function renderTask() {
         taskInput.value = ''
-        var allTask = document.querySelector(".allTask");
-        var sum = ''
+        let allTask = document.querySelector(".allTask");
+        let sum = ''
         currentTask.forEach(function (elem, idx) {
             // sum += `<div class="task">
             //             <h5>${elem.task}<span class=${elem.imp}>Imp</span></h5>
@@ -68,15 +99,29 @@ function toDoList() {
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (taskInput.value.trim() === "") {
+            showMessage("Please Enter your Task!", "error");
+            return;
+        }
+        if (taskDetailsInput.value.trim() === "") {
+            showMessage("Please Enter your Task Details!", "error");
+            return;
+        }
         // console.log(taskInput.value);
         // console.log(taskDetailsInput.value);
         // console.log(taskCheckbox.checked);
         currentTask.push({ task: taskInput.value, details: taskDetailsInput.value, imp: taskCheckbox.checked })
+        showMessage("Task Added Successfully!", "success");
         taskDetailsInput.value = ''
         taskCheckbox.checked = false
 
         renderTask();
-        location.reload();
+
+        //location.reload();
+        // setTimeout(() => {
+        //     location.reload();
+        // }, 2000);
+
     })
     // document.querySelector(".allTask").addEventListener("click", function (e) {
 
@@ -103,35 +148,46 @@ function toDoList() {
     //         location.reload();
     //     })
     // })
-    document.querySelector(".allTask").addEventListener("click", function(e){
+    document.querySelector(".allTask").addEventListener("click", function (e) {
 
-    if(e.target.classList.contains("view-btn")){
+        if (e.target.classList.contains("view-btn")) {
 
-        let details = e.target
-            .closest(".task")
-            .querySelector(".task-details");
+            let details = e.target
+                .closest(".task")
+                .querySelector(".task-details");
 
-        details.classList.toggle("show");
+            details.classList.toggle("show");
 
-        e.target.textContent =
-            details.classList.contains("show")
-            ? "Hide Details"
-            : "View Details";
-    }
+            e.target.textContent =
+                details.classList.contains("show")
+                    ? "Hide Details"
+                    : "View Details";
+        }
 
-    if(e.target.classList.contains("complete-btn")){
+        if (e.target.classList.contains("complete-btn")) {
 
-        currentTask.splice(e.target.id, 1);
+            currentTask.splice(e.target.id, 1);
 
-        localStorage.setItem(
-            "currentTask",
-            JSON.stringify(currentTask)
-        );
+            localStorage.setItem(
+                "currentTask",
+                JSON.stringify(currentTask)
+            );
 
-        renderTask();
-    }
+            renderTask();
+        }
 
-});
+    });
 
 }
 toDoList();
+var hours = Array.from({length:20},(elem,idx)=>`${5+idx}:00 - ${6+idx}:00`);
+console.log(hours);
+var wholeDaySum = ''
+hours.forEach(function(elem){
+    wholeDaySum = wholeDaySum + `<div class="day-planner-time">
+                    <p>${elem}</p>
+                    <input type="text" placeholder="...">
+                </div>`; 
+})
+var dayPlanner = document.querySelector('.day-planner');
+dayPlanner.innerHTML = wholeDaySum;
