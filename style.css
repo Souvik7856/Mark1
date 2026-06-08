@@ -343,7 +343,7 @@ textarea::placeholder {
     );
 }
 .daily-planner-fullpage{
-    display:block;
+    /* display:block; */
 }
 .daily-planner-fullpage h2{
     font-size: 50px;
@@ -375,6 +375,8 @@ textarea::placeholder {
     top:10%;
     left:1%;
     font-size: 20px;
+    background-color: var(--white);
+    color: #B40B0B;
     
 }
 .day-planner .day-planner-time input{
@@ -383,7 +385,7 @@ textarea::placeholder {
     background-color: var(--second);
     border-radius: 5px;
     border: none;
-    font-size: 26px;
+    font-size: 35px;
     padding-top:32px;
     outline:none
 }

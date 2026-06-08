@@ -26,11 +26,11 @@ openFetures();
 let activePage =
     localStorage.getItem("activePage");
 
-if(activePage !== null){
+if (activePage !== null) {
 
     document
         .querySelectorAll(".fullElem")
-        [activePage]
+    [activePage]
         .style.display = "block";
 }
 function showMessage(message, type) {
@@ -180,14 +180,31 @@ function toDoList() {
 
 }
 toDoList();
-var hours = Array.from({length:20},(elem,idx)=>`${5+idx}:00 - ${6+idx}:00`);
-console.log(hours);
-var wholeDaySum = ''
-hours.forEach(function(elem){
-    wholeDaySum = wholeDaySum + `<div class="day-planner-time">
+
+function dailyPlanner() {
+    var dayPlanner = document.querySelector('.day-planner');
+    var dayPlanData = JSON.parse(localStorage.getItem('dayPlanData')) || {}
+    var hours = Array.from({ length: 18 }, (elem, idx) => `${5 + idx}:00 - ${6 + idx}:00`);
+    console.log(hours);
+    var wholeDaySum = ''
+    hours.forEach(function (elem, idx) {
+        var saveData = dayPlanData[idx] || ''
+        wholeDaySum = wholeDaySum + `<div class="day-planner-time">
                     <p>${elem}</p>
-                    <input type="text" placeholder="...">
-                </div>`; 
-})
-var dayPlanner = document.querySelector('.day-planner');
-dayPlanner.innerHTML = wholeDaySum;
+                    <input id=${idx} type="text" placeholder="..." value=${saveData}>
+                </div>`;
+    })
+    var dayPlanData = {}
+    var dayPlanner = document.querySelector('.day-planner');
+    dayPlanner.innerHTML = wholeDaySum;
+    var dayPlannerInput = document.querySelectorAll('.day-planner input')
+    dayPlannerInput.forEach(function (elem) {
+        elem.addEventListener('input', function () {
+            dayPlanData[elem.id] = elem.value
+            localStorage.setItem('dayPlanData', JSON.stringify(dayPlanData))
+        })
+    })
+
+}
+dailyPlanner();
+
