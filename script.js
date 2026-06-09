@@ -208,3 +208,21 @@ function dailyPlanner() {
 }
 dailyPlanner();
 
+function motivationQuotes() {
+    var motivationQuote = document.querySelector('.motivation-2 h1')
+    var motivationAuthor = document.querySelector('.motivation-3 h2')
+    async function fetchQuotes() {
+        let response = await fetch(
+            'https://dummyjson.com/quotes/random'
+        );
+
+        let data = await response.json();
+        motivationQuote.innerHTML = data.quote
+        motivationAuthor.innerHTML = data.author
+
+
+    }
+
+    fetchQuotes();
+}
+motivationQuotes();
