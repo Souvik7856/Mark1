@@ -486,3 +486,118 @@ textarea::placeholder {
     top:5%;    
     opacity: 0.25;                                                          
 }
+.pomodoro-timer-fullpage{
+    display:block;
+    position:relative;
+}
+.pomodoro-timer-fullpage h2{
+    font-size: 75px;
+}
+.pomodoro-timer-fullpage .pomo-timer{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    text-align:center;
+
+}
+.pomo-timer h1{
+    font-size: 160px;
+}
+.pomo-timer button{
+    background-color: var(--red);
+    padding: 15px 40px;
+    font-size: 25px;
+    margin:10px;
+    border-radius: 10px;
+    border:none;
+    box-shadow: 5px 5px 0px black;
+    transition: all ease 0.2s;
+    font-weight: 700;
+}
+.pomo-timer button:active{
+    box-shadow: 0px 0px 0px black;
+    
+}
+.pomo-timer .session-label{
+    display: inline-block;
+    font-size: 28px;
+    font-weight: 700;
+
+    padding: 12px 35px;
+    margin-bottom: 25px;
+
+    background-color: #b8860b;
+    color: white;
+
+    border-radius: 50px;
+    letter-spacing: 2px;
+
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+}
+.session-label{
+    display: inline-block; /* important */
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.05);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+.music-controls{
+    margin-top: 30px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+#musicBtn{
+    background-color:#1e3a5f;
+    color:white;
+
+    border:none;
+    border-radius:10px;
+
+    padding:12px 25px;
+
+    font-size:18px;
+    font-weight:700;
+
+    box-shadow:4px 4px 0px black;
+    cursor:pointer;
+}
+#musicSelect{
+    padding:12px 20px;
+
+    font-size:18px;
+    font-family:inherit;
+
+    border:none;
+    border-radius:10px;
+
+    background:rgb(232, 12, 111);
+
+    box-shadow:4px 4px 0px black;
+
+    cursor:pointer;
+}
+.volume-control{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+    justify-content:center;
+}
+
+.volume-control i{
+    font-size:24px;
+    color:white;
+}

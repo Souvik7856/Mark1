@@ -226,3 +226,136 @@ function motivationQuotes() {
     fetchQuotes();
 }
 motivationQuotes();
+
+function pomodoroTimer() {
+    let timer = document.querySelector('.pomo-timer h1')
+    let startBtn = document.querySelector('.pomo-timer .start-timer')
+    let pasueBtn = document.querySelector('.pomo-timer .pause-timer')
+    let resetBtn = document.querySelector('.pomo-timer .reset-timer')
+    let sessionLabel = document.querySelector(".session-label");
+
+    let music = document.getElementById('focusMusic');
+    let musicBtn = document.getElementById('musicBtn');
+    let musicSelect = document.getElementById('musicSelect');
+    let volumeControl = document.getElementById('volumeControl');
+    let volumeIcon = document.querySelector('.volume-control i');
+
+    let workTime = 25 * 60;
+    let breakTime = 5 * 60;
+
+    let isBreak = false;
+    let totalSecond = workTime;
+    let timerInterval = null;
+    let musicPlaying = false;
+    //let totalSecond = 25*60;
+    function updateTimer() {
+        let minutes = Math.floor(totalSecond / 60);
+        let second = totalSecond % 60;
+        timer.innerHTML = `${String(minutes).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
+    }
+    function startTimer() {
+        if (timerInterval !== null) return;
+        timerInterval = setInterval(function () {
+
+            if (totalSecond < 0) {
+
+                // Stop current interval
+                clearInterval(timerInterval);
+                timerInterval = null;
+
+                // Switch Session
+                if (!isBreak) {
+                    isBreak = true;
+                    sessionLabel.textContent = "☕ Chill Time";
+                    totalSecond = breakTime;
+                    sessionLabel.style.backgroundColor = "#3d7ddd";
+
+                } else {
+                    isBreak = false;
+                    sessionLabel.textContent = "📚 Work Session";
+                    totalSecond = workTime;
+                    sessionLabel.style.backgroundColor = "#b8860b";
+
+                }
+
+                updateTimer();
+                return;
+            }
+            totalSecond--;
+            updateTimer();
+
+        }, 1000);
+    }
+    function pauseTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+    startBtn.addEventListener('click', startTimer);
+    let isPaused = false;
+    pasueBtn.addEventListener("click", function () {
+        if (timerInterval) {
+            pauseTimer();
+            pasueBtn.textContent = "Resume";
+        } else {
+            startTimer();
+            pasueBtn.textContent = "Pause";
+        }
+    });
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isBreak = false;
+        totalSecond = workTime;
+        sessionLabel.textContent = "📚 Work Session";
+        sessionLabel.style.backgroundColor = "#b8860b";
+
+        //totalSecond = 25 * 60; 
+
+        updateTimer();
+
+        pasueBtn.textContent = "Pause";
+    }
+    resetBtn.addEventListener("click", resetTimer);
+    musicBtn.addEventListener('click', () => {
+
+        if (!musicPlaying) {
+
+            music.src = musicSelect.value;
+            music.play();
+            musicPlaying = true;
+            musicBtn.textContent = "🔇 Stop Music";
+
+        } else {
+            music.pause();
+            musicPlaying = false;
+            musicBtn.textContent = "🎵 Music";
+        }
+
+    });
+    musicSelect.addEventListener('change', () => {
+
+        if (musicPlaying) {
+            music.src = musicSelect.value;
+            music.play();
+        }
+
+    });
+    music.volume = 0.5;
+    volumeControl.addEventListener('input', () => {
+
+        music.volume = volumeControl.value;
+        if (volumeControl.value == 0) {
+            volumeIcon.className = "fa-solid fa-volume-xmark";
+        } else if (volumeControl.value < 0.5) {
+            volumeIcon.className = "fa-solid fa-volume-low";
+        } else {
+            volumeIcon.className = "fa-solid fa-volume-high";
+        }
+
+    });
+    sessionLabel.textContent = "📚 Work Session";
+    sessionLabel.style.backgroundColor = "#b8860b";
+
+    updateTimer();
+}
+pomodoroTimer();
