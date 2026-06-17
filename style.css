@@ -486,8 +486,7 @@ textarea::placeholder {
     top:5%;    
     opacity: 0.25;                                                          
 }
-.pomodoro-timer-fullpage{
-    display:block;
+.pomodoro-timer-fullpage{    
     position:relative;
 }
 .pomodoro-timer-fullpage h2{
